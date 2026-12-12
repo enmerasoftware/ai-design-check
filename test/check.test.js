@@ -65,6 +65,9 @@ test('focus-ring-removed leaves out elements only a script can focus', () => {
         '<p className="outline-none" tabIndex="-1" role="alert">Saved</p>',
         "<main tabIndex={-1} role={'main'} className=\"outline-hidden\">Page</main>",
         '<div onKeyDown={() => close()} tabIndex={-1} className={cn("outline-none", wide && "w-full")}>Panel</div>',
+        '<h1 tabIndex={-1} className="outline-none">{user.role}</h1>',
+        '<h1 tabIndex={-1} className="outline-none">Role: {role}</h1>',
+        "<h1 aria-label={`Bob's list`} tabIndex={-1} className=\"outline-none\">List</h1>",
     ]), []);
     assert.deepEqual(flagged('passes.html', ['<h1 tabindex="-1" class="outline-none">Settings</h1>']), []);
     // Controls, widget roles (arrow keys reach them), roles and tab stops set at run time, and components stay checked.

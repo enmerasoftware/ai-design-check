@@ -1108,7 +1108,7 @@
 
 **Neden:** Klavye kullanan kişi nerede olduğunu kaybeder. WCAG 2.4.7 (görünür odak), 2.4.11 (odak gizlenmez).
 
-**Nasıl düzeltilir:** focus-visible:ring-2 (ya da bileşenin odak biçimini) ekleyin; Tailwind 4'te outline-none yerine outline-hidden kullanın, zorlanmış renk kipinde çerçeve kalsın. Odağı programla alan diyalog ve açılır pencere kapsayıcıları ile tabindex değeri -1 olan, denetim olmayan öğeler muaftır.
+**Nasıl düzeltilir:** focus-visible:ring-2 (ya da bileşenin odak biçimini) ekleyin; Tailwind 4'te outline-none yerine outline-hidden kullanın, zorlanmış renk kipinde çerçeve kalsın. Odağı programla alan diyalog ve açılır pencere kapsayıcıları ile tabindex değeri doğrudan -1 yazılmış, denetim rolü taşımayan düz öğeler (başlıklar, sayfa bölgeleri, div, listeler) muaftır.
 
 ### Yalnız ikonlu düğmenin adı vardır
 
