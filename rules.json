@@ -1027,8 +1027,8 @@
         "tr": "Klavye kullanan kişi nerede olduğunu kaybeder. WCAG 2.4.7 (görünür odak), 2.4.11 (odak gizlenmez)."
       },
       "fix": {
-        "en": "Add focus-visible:ring-2 (or the component's focus style); prefer outline-hidden over outline-none in Tailwind 4 so forced-colours mode keeps an outline. Dialog and popover containers receive focus programmatically and are exempt.",
-        "tr": "focus-visible:ring-2 (ya da bileşenin odak biçimini) ekleyin; Tailwind 4'te outline-none yerine outline-hidden kullanın, zorlanmış renk kipinde çerçeve kalsın. Odağı programla alan diyalog ve açılır pencere kapsayıcıları muaftır."
+        "en": "Add focus-visible:ring-2 (or the component's focus style); prefer outline-hidden over outline-none in Tailwind 4 so forced-colours mode keeps an outline. Dialog and popover containers, and elements with tabindex -1 that are not controls, receive focus programmatically and are exempt.",
+        "tr": "focus-visible:ring-2 (ya da bileşenin odak biçimini) ekleyin; Tailwind 4'te outline-none yerine outline-hidden kullanın, zorlanmış renk kipinde çerçeve kalsın. Odağı programla alan diyalog ve açılır pencere kapsayıcıları ile tabindex değeri -1 olan, denetim olmayan öğeler muaftır."
       },
       "check": {
         "type": "class",
@@ -1042,6 +1042,7 @@
         ],
         "unless": "(?:focus-visible|focus|focus-within|group-focus-visible|peer-focus-visible|data-focus-visible|data-\\[focus-visible\\]|data-\\[focused\\]|data-focused|has-focus-visible):(?:ring(?!-0(?:\\s|$))|outline(?!-none|-hidden|-0)|shadow(?!-none)|border|bg|underline)",
         "exceptElements": "^(?:\\w*(?:Dialog|Popover|Modal|Sheet|Drawer|Menu|ListBox|Listbox|Tooltip|Command|Overlay|Popup|Viewport|Panel)\\w*|[A-Z]\\w*Content)$",
+        "unlessTag": "^<(?!(?:\\w+\\.)?(?:button|a|input|select|textarea|summary)\\b)[a-z](?![\\s\\S]*\\srole\\s*=\\s*(?:\\{(?!\\s*[\"'])|\\{?\\s*[\"'](?:button|link|menuitem|menuitemcheckbox|menuitemradio|tab|checkbox|radio|option|switch|treeitem|gridcell|combobox|slider|spinbutton|textbox|searchbox)\\b))[\\s\\S]*\\stab[iI]ndex\\s*=\\s*(?:\\{\\s*[\"']?-1[\"']?\\s*\\}|[\"']-1[\"']|-1\\b)",
         "unlessBefore": "(?:focus-within|has-\\[:focus-visible\\]|has-focus-visible|has-\\[\\[[^\\]]*\\]:focus-visible\\]):(?:ring|outline|shadow|border)",
         "css": [
           {
