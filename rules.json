@@ -1027,8 +1027,8 @@
         "tr": "Klavye kullanan kişi nerede olduğunu kaybeder. WCAG 2.4.7 (görünür odak), 2.4.11 (odak gizlenmez)."
       },
       "fix": {
-        "en": "Add focus-visible:ring-2 (or the component's focus style); prefer outline-hidden over outline-none in Tailwind 4 so forced-colours mode keeps an outline. Dialog and popover containers receive focus programmatically and are exempt.",
-        "tr": "focus-visible:ring-2 (ya da bileşenin odak biçimini) ekleyin; Tailwind 4'te outline-none yerine outline-hidden kullanın, zorlanmış renk kipinde çerçeve kalsın. Odağı programla alan diyalog ve açılır pencere kapsayıcıları muaftır."
+        "en": "Add focus-visible:ring-2 (or the component's focus style); prefer outline-hidden over outline-none in Tailwind 4 so forced-colours mode keeps an outline. Dialog and popover containers, and plain elements (headings, landmarks, div, lists) with a literal tabindex of -1 and no widget role, receive focus programmatically and are exempt.",
+        "tr": "focus-visible:ring-2 (ya da bileşenin odak biçimini) ekleyin; Tailwind 4'te outline-none yerine outline-hidden kullanın, zorlanmış renk kipinde çerçeve kalsın. Odağı programla alan diyalog ve açılır pencere kapsayıcıları ile tabindex değeri doğrudan -1 yazılmış, denetim rolü taşımayan düz öğeler (başlıklar, sayfa bölgeleri, div, listeler) muaftır."
       },
       "check": {
         "type": "class",
@@ -1042,6 +1042,7 @@
         ],
         "unless": "(?:focus-visible|focus|focus-within|group-focus-visible|peer-focus-visible|data-focus-visible|data-\\[focus-visible\\]|data-\\[focused\\]|data-focused|has-focus-visible):(?:ring(?!-0(?:\\s|$))|outline(?!-none|-hidden|-0)|shadow(?!-none)|border|bg|underline)",
         "exceptElements": "^(?:\\w*(?:Dialog|Popover|Modal|Sheet|Drawer|Menu|ListBox|Listbox|Tooltip|Command|Overlay|Popup|Viewport|Panel)\\w*|[A-Z]\\w*Content)$",
+        "unlessTag": "^<(?:motion\\.)?(?:h[1-6]|p|div|span|section|main|article|aside|header|footer|nav|form|fieldset|legend|ul|ol|li|dl|figure|output|dialog)(?=\\s)(?![\\s\\S]*(?:\\s\\{\\s*\\.\\.\\.|\\s[vx]-bind\\s*=|\\$attributes\\b|\\scontent[eE]ditable\\b|[:.\\[]role\\b|\\s\\{role\\}|\\s[rR][oO][lL][eE]\\s*=(?!\\s*\\{?\\s*[\"'](?:alert|alertdialog|status|log|main|region|group|dialog|document|article|heading|list|listitem|navigation|banner|contentinfo|complementary|form|search|note|presentation|none|tabpanel|img)[\"']))[\\s\\S]*>)(?:\"[^\"]*\"|'[^']*'|=>|=(?!>)|`[^`]*`|[^>=\"'`])*?\\stab[iI]ndex\\s*=\\s*(?:\\{\\s*[\"']?-1[\"']?\\s*\\}|[\"']-1[\"']|-1(?=[\\s/>]))(?:\"[^\"]*\"|'[^']*'|=>|=(?!>)|`[^`]*`|[^>=\"'`])*>",
         "unlessBefore": "(?:focus-within|has-\\[:focus-visible\\]|has-focus-visible|has-\\[\\[[^\\]]*\\]:focus-visible\\]):(?:ring|outline|shadow|border)",
         "css": [
           {

@@ -804,7 +804,8 @@ export function check(cwd, overrides = {}) {
                     if (check.exceptElements && unit.element && new RegExp(check.exceptElements).test(unit.element)) continue;
                     if (check.onlyElements && !(unit.element && new RegExp(check.onlyElements).test(unit.element))) continue;
                     // The element's own attributes can rule it out (type="file" has no text to zoom on).
-                    if (check.unlessTag) {
+                    // A cn() call outside an attribute has no element of its own: the tag before it is another one.
+                    if (check.unlessTag && unit.kind !== 'call') {
                         const next = source.indexOf('<', unit.index);
                         if (new RegExp(check.unlessTag, 'u').test(source.slice(source.lastIndexOf('<', unit.index), next < 0 ? undefined : next))) continue;
                     }

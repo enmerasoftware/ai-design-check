@@ -52,6 +52,58 @@ test('accessibility: focus ring and icon-only buttons', () => {
     assert.deepEqual(values('icon-button-name'), ['button']); // the Button with aria-label passes
 });
 
+test('focus-ring-removed leaves out elements only a script can focus', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'adc-tabindex-'));
+    mkdirSync(join(dir, 'src'));
+    const flagged = (file, lines) => {
+        writeFileSync(join(dir, 'src', file), `${lines.join('\n')}\n`);
+        return check(dir).filter((item) => item.rule === 'focus-ring-removed' && item.path === `src/${file}`).map((item) => item.line);
+    };
+    // A heading after a route change, a status message, a landmark: Tab never stops on them.
+    assert.deepEqual(flagged('Passes.tsx', [
+        '<h1 ref={ref} tabIndex={-1} className="outline-none">Settings</h1>',
+        '<p className="outline-none" tabIndex="-1" role="alert">Saved</p>',
+        "<main tabIndex={-1} role={'main'} className=\"outline-hidden\">Page</main>",
+        '<div onKeyDown={() => close()} tabIndex={-1} className={cn("outline-none", wide && "w-full")}>Panel</div>',
+        '<h1 tabIndex={-1} className="outline-none">{user.role}</h1>',
+        '<h1 tabIndex={-1} className="outline-none">Role: {role}</h1>',
+        "<h1 aria-label={`Bob's list`} tabIndex={-1} className=\"outline-none\">List</h1>",
+    ]), []);
+    assert.deepEqual(flagged('passes.html', ['<h1 tabindex="-1" class="outline-none">Settings</h1>']), []);
+    // Controls, widget roles (arrow keys reach them), roles and tab stops set at run time, and components stay checked.
+    const reported = [
+        '<button tabIndex={-1} className="outline-none">Save</button>',
+        '<motion.button tabIndex={-1} className="outline-none">Save</motion.button>',
+        '<li role="option" tabIndex={-1} className="outline-none">One</li>',
+        '<div tabIndex={-1} className="outline-none" role={\'tab\'}>One</div>',
+        "<div role={nested ? 'treeitem' : undefined} tabIndex={-1} className=\"outline-none\">One</div>",
+        '<div tabIndex={active ? 0 : -1} className="outline-none">One</div>',
+        '<div tabIndex={0} className="outline-none">One</div>',
+        '<div data-tabindex="-1" className="outline-none">One</div>',
+        '<IconButton tabIndex={-1} className="outline-none" />',
+        '<my-button tabIndex={-1} className="outline-none">Save</my-button>',
+        '<div role="row" tabIndex={-1} className="outline-none">One</div>',
+        '<li {...getItemProps({ index })} tabIndex={-1} className="outline-none">One</li>',
+        '<div contentEditable tabIndex={-1} className="outline-none">Note</div>',
+        // A "<" inside an attribute, and a tabindex that is text or belongs to another element.
+        '<button onClick={() => run(x as Record<string, number>)} tabIndex={-1} className="outline-none">Save</button>',
+        '<div tabIndex={-1} className="outline-none" onKeyDown={() => { if (i < n) go(); }} role="option">One</div>',
+        '<div tabIndex={0} className="outline-none">use tabindex=-1 here</div>',
+        '<div title="set tabindex=-1 here" tabIndex={0} className="outline-none">One</div>',
+        'const a = <div tabIndex={-1} />; const b = cn("outline-none px-2");',
+    ];
+    assert.deepEqual(flagged('Reported.tsx', reported), reported.map((_, index) => index + 1));
+    const vue = [
+        '<li :role="nested ? \'treeitem\' : undefined" tabindex="-1" class="outline-none">One</li>',
+        '<li v-bind:role="kind" tabindex="-1" class="outline-none">One</li>',
+        '<router-link tabindex="-1" class="outline-none">One</router-link>',
+        '<li role=option tabindex="-1" class="outline-none">One</li>',
+        '<li ROLE="OPTION" tabindex="-1" class="outline-none">One</li>',
+    ];
+    assert.deepEqual(flagged('Reported.vue', vue), vue.map((_, index) => index + 1));
+    assert.deepEqual(flagged('Reported.svelte', ['<li {role} tabindex="-1" class="outline-none">One</li>']), [1]);
+});
+
 test('components: raw elements and outside styling', () => {
     assert.deepEqual(values('use-shared-components'), ['button', 'input']); // hidden input and components/ui are fine
     assert.deepEqual(values('use-shared-looks'), ['badge:span', 'heading:h2', 'button link:a', 'box:div', 'box:div', 'box:div']); // the three repeated cards are boxes too; a plain span, a spaced div and components/ui are fine
