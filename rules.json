@@ -1042,7 +1042,7 @@
         ],
         "unless": "(?:focus-visible|focus|focus-within|group-focus-visible|peer-focus-visible|data-focus-visible|data-\\[focus-visible\\]|data-\\[focused\\]|data-focused|has-focus-visible):(?:ring(?!-0(?:\\s|$))|outline(?!-none|-hidden|-0)|shadow(?!-none)|border|bg|underline)",
         "exceptElements": "^(?:\\w*(?:Dialog|Popover|Modal|Sheet|Drawer|Menu|ListBox|Listbox|Tooltip|Command|Overlay|Popup|Viewport|Panel)\\w*|[A-Z]\\w*Content)$",
-        "unlessTag": "^<(?!(?:\\w+\\.)?(?:button|a|input|select|textarea|summary)\\b)[a-z](?![\\s\\S]*\\srole\\s*=\\s*(?:\\{(?!\\s*[\"'])|\\{?\\s*[\"'](?:button|link|menuitem|menuitemcheckbox|menuitemradio|tab|checkbox|radio|option|switch|treeitem|gridcell|combobox|slider|spinbutton|textbox|searchbox)\\b))[\\s\\S]*\\stab[iI]ndex\\s*=\\s*(?:\\{\\s*[\"']?-1[\"']?\\s*\\}|[\"']-1[\"']|-1\\b)",
+        "unlessTag": "^<(?:motion\\.)?(?:h[1-6]|p|div|span|section|main|article|aside|header|footer|nav|form|fieldset|legend|ul|ol|li|dl|figure|output|dialog)(?=\\s)(?![\\s\\S]*(?:\\s\\{\\s*\\.\\.\\.|\\sv-bind\\s*=|\\scontent[eE]ditable\\b|[:.\\[]role\\b|\\s\\{role\\}|\\s[rR][oO][lL][eE]\\s*=(?!\\s*\\{?\\s*[\"'](?:alert|alertdialog|status|log|main|region|group|dialog|document|article|heading|list|listitem|navigation|banner|contentinfo|complementary|form|search|note|presentation|none|tabpanel|img)[\"'])))(?:\"[^\"]*\"|'[^']*'|=>|=(?!>)|[^>=\"'])*?\\stab[iI]ndex\\s*=\\s*(?:\\{\\s*[\"']?-1[\"']?\\s*\\}|[\"']-1[\"']|-1(?=[\\s/>]))(?:\"[^\"]*\"|'[^']*'|=>|=(?!>)|[^>=\"'])*>",
         "unlessBefore": "(?:focus-within|has-\\[:focus-visible\\]|has-focus-visible|has-\\[\\[[^\\]]*\\]:focus-visible\\]):(?:ring|outline|shadow|border)",
         "css": [
           {
