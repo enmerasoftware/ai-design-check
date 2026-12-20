@@ -259,6 +259,12 @@ Hatalarda, `--strict` ile uyarılarda da 1 koduyla çıkar. Hiçbir şey denetle
 çıkar; böylece yanlış yazılmış bir yol geçmiş sayılmaz. `--json` makineler için yazdırır, `--format github` pull request
 notları üretir.
 
+### Bir Mac uygulamasında, komut satırı olmadan
+
+Claude Code, Codex, Gemini ve diğer ajan programlarını yan yana çalıştıran ücretsiz ve açık kaynak Mac uygulamamız
+[Enterm](https://github.com/enmerasoftware/enterm) bu denetleyiciyi içinde taşır: önünüzdeki projenin bulgularını dosyaya ve alana
+göre listeler, mekanik düzeltmeleri önizleyip uygular, kalanını düzeltme becerisiyle bir ajana verir. Her zaman son sürümü çalıştırır.
+
 ### Var olan projede başlayın
 
 Bugünkü bulguları kaydedin; bundan sonra yalnız yenileri bildirilir:

@@ -253,6 +253,12 @@ It exits 1 on errors, and on warnings too with `--strict`. It exits 2 when nothi
 is wrong, so a mistyped path cannot pass. `--json` prints for machines, and `--format github` writes pull
 request annotations.
 
+### In a Mac app, without the command line
+
+[Enterm](https://github.com/enmerasoftware/enterm), our free and open-source Mac app for running Claude Code, Codex, Gemini and
+other agent CLIs side by side, has this checker built in: it lists the findings of the project in front of you by file and area,
+previews and applies the mechanical fixes, and hands the rest to an agent with the fix skill. It always runs the latest release.
+
 ### Start from an existing project
 
 Record today's findings, and from then on only new ones are reported:
